@@ -100,19 +100,15 @@ Pages are served with `noindex`, so search engines skip the site. Never commit r
 
 ## Proof scripts
 
-`scripts/proof/*.mjs` drive a 412×915 Android-sized Chrome with `playwright-core` and save screenshots to `docs/screenshots/`. `scripts/fake-blob.mjs` stands in for the Blob API locally. The real `@vercel/blob` SDK talks to it through the SDK's `VERCEL_BLOB_API_URL` override.
+`scripts/proof/*.mjs` drive a 412×915 Android-sized Chrome with `playwright-core`. They check each state, including no horizontal scroll, tap targets of at least 44 px and axe WCAG 2 AA, and save screenshots to `docs/screenshots/`. `scripts/fake-blob.mjs` stands in for the Blob API locally. The real `@vercel/blob` SDK talks to it through the SDK's `VERCEL_BLOB_API_URL` override.
+
+To rerun every proof and regenerate every screenshot, run this command. It needs ffmpeg and Chrome. Set `CHROME_PATH` if Chrome isn't at the macOS default.
 
 ```bash
-export MQ_PASSCODE=letmein MQ_COOKIE_SECRET=$(openssl rand -base64 48) MQ_REVIEW_TOKEN=$(openssl rand -hex 24)
-export BLOB_READ_WRITE_TOKEN=vercel_blob_rw_fakestore_$(openssl rand -hex 16)
-export VERCEL_BLOB_API_URL=http://localhost:3999 NEXT_PUBLIC_VERCEL_BLOB_API_URL=http://localhost:3999
-export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"   # macOS
-node scripts/fake-blob.mjs &
-npm run build && MQ_DEV_NOW=2026-12-03T08:00:00Z npx next start -p 3102 &
-node scripts/proof/one-academy.mjs http://localhost:3102 docs/screenshots/one-academy
+scripts/proof/all.sh
 ```
 
-Never set the `*_BLOB_API_URL` variables on Vercel.
+It builds the app and starts four local servers at different fake dates against a throwaway Blob store. It uses synthetic test-pattern clips and a throwaway passcode. Never set the `*_BLOB_API_URL` variables on Vercel.
 
 ## Checks
 
