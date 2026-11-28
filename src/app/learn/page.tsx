@@ -70,7 +70,7 @@ async function Guarded() {
         </div>
         {site.academy.officialVideos && (
           <p className="lesson-vibe">
-            <a href={site.academy.officialVideos.href} target="_blank" rel="noreferrer">{site.academy.officialVideos.text} ↗</a>
+            <a className="guide-link" href={site.academy.officialVideos.href} target="_blank" rel="noreferrer">{site.academy.officialVideos.text} ↗</a>
           </p>
         )}
       </section>
