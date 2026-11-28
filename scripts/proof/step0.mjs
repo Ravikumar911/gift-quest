@@ -8,6 +8,7 @@ const shot = shotter(out);
 const { browser, page } = await phone();
 
 await page.goto(today);
+await page.waitForSelector(".gate h1");
 await shot(page, "01-gate");
 await page.fill("#passcode", "nope");
 await page.click("button[type=submit]");

@@ -95,10 +95,11 @@ console.log("listed after reload:", listed);
 
 // 7. what landed in the store: 360p, small, private
 const probe = (f) => execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height:format=duration", "-of", "csv=p=0", f]).toString().trim().replace(/\n/g, " ");
-const meta = JSON.parse(readFileSync(".fake-blob/meta.json", "utf8"));
+const store = process.env.FAKE_BLOB_DIR || ".fake-blob";
+const meta = JSON.parse(readFileSync(`${store}/meta.json`, "utf8"));
 for (const f of [small, big]) console.log("source", f.split("/").pop(), (statSync(f).size / 1e6).toFixed(1), "MB", probe(f));
 for (const m of Object.values(meta).filter((m) => m.pathname.startsWith("videos/"))) {
-  console.log("stored", m.pathname, (m.size / 1e6).toFixed(2), "MB", m.contentType, m.access, "|", probe(`.fake-blob/objects/${m.pathname}`));
+  console.log("stored", m.pathname, (m.size / 1e6).toFixed(2), "MB", m.contentType, m.access, "|", probe(`${store}/objects/${m.pathname}`));
 }
 console.log("records", Object.keys(meta).filter((k) => k.startsWith("submissions/")));
 await browser.close();

@@ -30,6 +30,7 @@ async function audit(name) {
 async function step(name, opts) { await shot(page, name, opts); await audit(name); }
 
 await page.goto(nov26);
+await page.waitForSelector(".gate h1");
 await step("01-gate");
 await page.fill("#passcode", "wrong");
 await page.click("button[type=submit]");
