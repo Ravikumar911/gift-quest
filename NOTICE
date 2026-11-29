@@ -1,0 +1,48 @@
+gift-quest
+Copyright (c) 2026 gift-quest contributors
+
+The source code is licensed under the MIT License (see LICENSE). The sample
+content pack in examples/osmo-4p-week/ is original wording and is also MIT
+licensed. This notice covers what the MIT License does not.
+
+Trademarks
+----------
+This project is not affiliated with, endorsed by, or sponsored by DJI.
+DJI, Osmo, Osmo Pocket, Pocket 4P, DJI Mimo, Mic Mini 2, ActiveTrack, D-Log
+and Creator Combo are trademarks of SZ DJI Technology Co., Ltd. They are used
+here only to name the product the sample lessons are about.
+
+Unofficial curriculum
+---------------------
+The lessons, quizzes and cheat sheet in the sample pack are an unofficial,
+hobbyist practice plan written in original language. They are not DJI
+documentation and may be out of date or wrong for your firmware. For the
+official instructions, read DJI's Osmo Pocket 4P User Manual and the support
+pages at https://www.dji.com/support. DJI's manuals, videos and images remain
+DJI's property and are not included in this repository.
+
+YouTube videos
+--------------
+The app embeds public YouTube videos with the standard YouTube player and
+links to them. No video files are copied into this repository. Each video
+belongs to its creator:
+
+- "DJI Osmo Pocket 4P Beginner's Guide & Best Settings" by MountMedia
+  https://www.youtube.com/watch?v=Owh5Gzt3TWk
+- "DJI OSMO POCKET 4P Tutorial: Beginner's Guide and How to Use" by Otto Julian
+  https://www.youtube.com/watch?v=T4bJKeAM0ag
+- "How to Film Your Day Cinematically with Osmo Pocket 4P" by Brandon Li
+  https://www.youtube.com/watch?v=dKkq6GeBWxs
+- "DJI Osmo Pocket 4P Beginners Guide" by Air Photography
+  https://www.youtube.com/watch?v=WOQ-9_5h6-8
+
+If a creator asks for their video to be removed, delete its entry from the
+content pack.
+
+Fonts
+-----
+Fredoka (Copyright 2016 The Fredoka Project Authors) and Nunito (Copyright
+2014 The Nunito Project Authors) are installed from npm through Fontsource
+(@fontsource-variable/fredoka, @fontsource-variable/nunito). Both fonts are
+licensed under the SIL Open Font License, Version 1.1. The licence text ships
+with each package in node_modules.
